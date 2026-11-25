@@ -40,12 +40,14 @@
         ],
 
         "photos": [
+            "https://pub-6411be86c46a44edb6371cd742f7819e.r2.dev/SaudiHerc.jpg",
             "https://pub-6411be86c46a44edb6371cd742f7819e.r2.dev/mound1.jpg",
             "https://pub-6411be86c46a44edb6371cd742f7819e.r2.dev/mound2.jpg",
             "https://pub-6411be86c46a44edb6371cd742f7819e.r2.dev/mound3.jpg"
         ],
 
         "photoCredits": [
+            "Natan Lelonkiewicz",
             "Natan Lelonkiewicz",
             "Natan Lelonkiewicz",
             "Natan Lelonkiewicz"
@@ -158,7 +160,7 @@
         "photos": [
             "https://pub-6411be86c46a44edb6371cd742f7819e.r2.dev/12approach1.jpg",
             "https://pub-6411be86c46a44edb6371cd742f7819e.r2.dev/12approach2.jpg",
-            "https://pub-6411be86c46a44edb6371cd742f7819e.r2.dev/12approach3.jpg"
+            "https://pub-6411be86c46a44edb6371cd742f7819e.r2.dev/IMG_3311.jpg"
         ],
 
         "photoCredits": [
@@ -189,7 +191,7 @@
         "photos": [
             "https://pub-6411be86c46a44edb6371cd742f7819e.r2.dev/a79fence1.jpg",
             "https://pub-6411be86c46a44edb6371cd742f7819e.r2.dev/a79fence2.jpg",
-            "https://pub-6411be86c46a44edb6371cd742f7819e.r2.dev/a79fence3.jpg"
+            "https://pub-6411be86c46a44edb6371cd742f7819e.r2.dev/IMG_3193-2.jpg"
         ],
 
         "photoCredits": [
@@ -212,7 +214,7 @@
         "parking": "Park at the retail park: 55.479553, -4.594356",
         "bestTimeToVisit": "1400-1800",
         "notes": [
-            "Aircraft are only parked here occasionally",
+            "Aircraft are parked here occasionally",
             "This runway is rarely in use"
         ],
         
@@ -245,7 +247,7 @@
         "parking": "Park at the retail park: 55.479553, -4.594356",
         "bestTimeToVisit": "Around mid-day",
         "notes": [
-            "Aircraft are only parked here occasionally",
+            "Aircraft are parked here occasionally",
             "This runway is rarely in use"
         ],
         
