@@ -3310,7 +3310,7 @@ body {
 
 .spot-card.excellent{
 
-    background:rgba(34,197,94,0.14) !important;
+    background: #278044 !important;
 
     border:2px solid #22c55e !important;
 
@@ -3322,7 +3322,7 @@ body {
 .spot-card.side,
 .spot-card.diffused{
 
-    background:rgba(245,197,66,0.14) !important;
+    background: #B88A12 !important;
 
     border:2px solid #f5c542 !important;
 
@@ -3333,7 +3333,7 @@ body {
 .spot-card.poor,
 .spot-card.backlit{
 
-    background:rgba(239,68,68,0.14) !important;
+    background: #B83232 !important;
 
     border:2px solid #ef4444 !important;
 
@@ -4117,14 +4117,13 @@ appearance: none;
     --av-text: #e9e8e1;
     --av-muted: #9ba3a3;
 
-    --av-amber: #d9ad45;
-    --av-amber-bright: #edc66b;
+    --av-amber: #C49A20;
+    --av-amber-bright: #DAB84F;
 
-    --av-green: #56a77b;
-    --av-red: #c96d65;
+    --av-green: #26834A;
+    --av-red: #B93838;
     --av-blue: #7895a8;
 }
-
 /* Main colours */
 
 body {
@@ -4772,42 +4771,24 @@ body {
 /* AVSPOT — REFINED, MORE VISIBLE SPOTTING COLOURS */
 
 #sidebar .spot-card.excellent {
-    background: #345b43 !important;
-    border: 1px solid #638c6d !important;
-    border-left: 4px solid #8bc39a !important;
+    background: #315C3E !important;
+    border: 1px solid #568064 !important;
+    border-left: 4px solid #82B18C !important;
 }
 
 #sidebar .spot-card.favourable,
 #sidebar .spot-card.side,
 #sidebar .spot-card.diffused {
-    background: #594a2d !important;
-    border: 1px solid #947b4b !important;
-    border-left: 4px solid #d4b66c !important;
+    background: #665B32 !important;
+    border: 1px solid #A18438 !important;
+    border-left: 4px solid #D0B264 !important;
 }
 
 #sidebar .spot-card.poor,
 #sidebar .spot-card.backlit {
-    background: #603b39 !important;
-    border: 1px solid #98615b !important;
-    border-left: 4px solid #d18b80 !important;
-}
-
-#sidebar .spot-card.overcast {
-    background: #414c50 !important;
-    border: 1px solid #687a80 !important;
-    border-left: 4px solid #a4b5ba !important;
-}
-
-#sidebar .spot-card.low-light {
-    background: #354d61 !important;
-    border: 1px solid #5d7b91 !important;
-    border-left: 4px solid #8eb5d0 !important;
-}
-
-#sidebar .spot-card.night {
-    background: #343d42 !important;
-    border: 1px solid #58666c !important;
-    border-left: 4px solid #899da5 !important;
+    background: #713B38 !important;
+    border: 1px solid #995A54 !important;
+    border-left: 4px solid #D18A80 !important;
 }
 
 #sidebar .photography-conditions {
