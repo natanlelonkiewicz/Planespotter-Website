@@ -5057,3 +5057,20 @@ body {
 #loggedInScreen #planeLogButton {
     margin-top: 0 !important;
 }
+
+@media (max-width: 768px) {
+    #accountPopup.open {
+        display: block !important;
+        width: 320px !important;
+        min-height: 300px !important;
+        height: auto !important;
+        overflow: visible !important;
+        padding: 25px !important;
+    }
+
+    #accountPopup #accountWelcome {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+}
