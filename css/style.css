@@ -4110,18 +4110,14 @@ appearance: none;
     --av-panel: #1c2022;
     --av-panel-raised: #222729;
     --av-panel-hover: #292f31;
-
     --av-border: #343b3e;
     --av-border-strong: #485155;
-
     --av-text: #e9e8e1;
     --av-muted: #9ba3a3;
-
-    --av-amber: #C49A20;
-    --av-amber-bright: #DAB84F;
-
-    --av-green: #26834A;
-    --av-red: #B93838;
+    --av-amber: #d9ad45;
+    --av-amber-bright: #edc66b;
+    --av-green: #56a77b;
+    --av-red: #c96d65;
     --av-blue: #7895a8;
 }
 /* Main colours */
