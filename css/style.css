@@ -1469,10 +1469,10 @@ body {
 
 }
 
-.account-divider {
-    border: none;
-    border-top: 1px solid #3a3a3a;
-    margin: 10px 0;
+#loggedInScreen .account-divider {
+    border-top: 1px solid #343638;
+    margin-top: 12px;
+    padding-top: 0;
 }
 
 /* ========================================
