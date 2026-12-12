@@ -1469,6 +1469,11 @@ body {
 
 }
 
+.account-divider {
+    border: none;
+    border-top: 1px solid #3a3a3a;
+    margin: 10px 0;
+}
 
 /* ========================================
    ACCOUNT ACTION BUTTONS
