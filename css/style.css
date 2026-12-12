@@ -13,92 +13,62 @@ html, body{
     flex:1;
 }
 
-#sidebar{
 
-    width:350px;
-
-    background:#1b1b1b;
-
-    color:#f5f5f5;
-
-    border-left:2px solid #d4af37;
-
-    padding:20px;
-
-    box-sizing:border-box;
-
-    overflow-y:auto;
-
-}
-
-#sidebar h2{
-
-    background:#252525;
-
-    color:#f5c542;
-
-    padding:15px;
-
-    border-radius:10px;
-
-    border-bottom:3px solid #f5c542;
-
-}
-
-#sidebar h3{
-
-    color:#f5c542;
-
-    border-bottom:1px solid #555;
-
-    padding-bottom:5px;
-
-}
-
-h2{
-    margin-top:0;
-}
-
-.spot-card{
-
-    cursor:pointer;
-
-    padding:15px;
-
-    margin-bottom:12px;
-
-    background:#303030;
-
-    border:1px solid #555;
-
-    border-radius:12px;
-
-    color:white;
-
-    transition:0.2s;
-
+#sidebar {
+    width: 350px;
+    background: #17191b;
+    color: #d0d0ce;
+    border-left: 1px solid #343638;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
 }
 
 
-.spot-card:hover{
-
-    background:#333333;
-
-    border-color:#f5c542;
-
+#sidebar h2 {
+    background: none !important;
+    color: #d9ad45 !important;
+    padding: 10px 12px 12px !important;
+    margin-bottom: 14px !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid #665b32 !important;
+    letter-spacing: 0.2px;
 }
 
-.best-spot{
 
-    background:#302b00;
 
-    border:2px solid #d4af37;
-
-    padding:15px;
-
-    border-radius:12px;
-
+h2 {
+    margin-top: 0;
 }
+
+
+.spot-card {
+    cursor: pointer;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #202326;
+    border: 1px solid #383c3f;
+    border-radius: 8px;
+    color: #e5e5e2;
+    transition: 0.2s;
+}
+
+.spot-card:hover {
+    background: #272b2e;
+    border-color: #62686b;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+}
+
+
+
+.best-spot {
+    background: #222629;
+    border: 1px solid #62686b;
+    padding: 15px;
+    border-radius: 8px;
+}
+
 
 .spot-card:hover{
 
@@ -108,42 +78,27 @@ h2{
 
 }
 
-.direction-card{
 
-    background:#111;
-
-    color:#f5c542;
-
-    padding:20px;
-
-    margin:15px 0;
-
-    border-radius:12px;
-
-    font-size:22px;
-
-    font-weight:bold;
-
-    text-align:center;
-
-    cursor:pointer;
-
-    border:2px solid #f5c542;
-
-    transition:0.2s;
-
+.direction-card {
+    background: #222629;
+    color: #f1f1ef;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #454b4e;
+    transition: 0.2s;
 }
 
-
-.direction-card:hover{
-
-    background:#f5c542;
-
-    color:#111;
-
-    transform:scale(1.03);
-
+.direction-card:hover {
+    background: #2c3134;
+    color: #ffffff;
+    transform: scale(1.02);
 }
+
 
 #map{
     flex:1;
@@ -1489,7 +1444,15 @@ body {
 
 }
 
+#loggedInScreen #planeLogButton {
+    color: #c5c7c2 !important;
+    font-weight: 300 !important;
+}
 
+#loggedInScreen .account-add-airport-btn {
+    color: #eaeaea !important;
+    font-weight: 300 !important;
+}
 /* Plus subtitle */
 
 .plusButtonSubtitle {
@@ -3587,53 +3550,35 @@ body {
 
 
 /* Suggest an Edit button */
+#sidebar .airshow-edit-button {
+    display: block !important;
+    width: fit-content !important;
+    margin: 14px auto !important;
+    padding: 0 !important;
+    background: none !important;
+    color: #a5aaa7 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    transition: color 0.15s ease !important;
+}
 
-#sidebar .airshow-edit-button{
-
-    width:100% !important;
-
-    margin-top:15px !important;
-    margin-bottom:15px !important;
-
-    padding:11px 14px !important;
-
-    background:#f5c542 !important;
-    color:#111 !important;
-
-    border:1px solid #f5c542 !important;
-    border-radius:6px !important;
-
-    font-family:Arial, Helvetica, sans-serif !important;
-    font-size:14px !important;
-    font-weight:bold !important;
-
-    cursor:pointer !important;
-
-    box-sizing:border-box !important;
-
-    display:block !important;
-
-    opacity:1 !important;
-
-    transition:background 0.15s ease !important;
-
+#sidebar .airshow-edit-button:hover {
+    background: none !important;
+    color: #f1f1ef !important;
+    text-decoration: underline !important;
 }
 
 
-#sidebar .airshow-edit-button:hover{
-
-    background:#e0b333 !important;
-    color:#111 !important;
-
+#sidebar .airshow-edit-button:active {
+    background: none !important;
+    color: #d9ad45 !important;
 }
 
-
-#sidebar .airshow-edit-button:active{
-
-    background:#d4a82f !important;
-    color:#111 !important;
-
-}
 
 /* Edit Submission button */
 
@@ -3710,6 +3655,12 @@ button.edit-submission-button:hover {
 
 /* Cancel subscription */
 
+#loggedInScreen .account-main-feature {
+    border-top: 1px solid #343638;
+    margin-top: 8px;
+    padding-top: 0px;
+}
+
 .cancel-subscription-btn{
 
     width:100%;
@@ -3761,6 +3712,8 @@ appearance: none;
     cursor:default;
 
 }
+
+
 
 /* =========================
    MOBILE ACCOUNT BUTTONS
@@ -4176,18 +4129,9 @@ body {
     border-left: 1px solid var(--av-border-strong) !important;
 }
 
-#sidebar h2 {
-    background: #222729 !important;
-    color: var(--av-amber) !important;
-    border-radius: 3px !important;
-    border-bottom: 2px solid var(--av-amber) !important;
-    letter-spacing: 0.4px;
-}
 
-#sidebar h3 {
-    color: var(--av-amber) !important;
-    border-bottom-color: var(--av-border) !important;
-}
+
+
 
 /* Spot cards */
 
@@ -4588,18 +4532,31 @@ body {
     padding: 14px !important;
 }
 
-/* Make the main sidebar heading more compact */
-#sidebar h2 {
-    padding: 10px 12px !important;
-    margin-bottom: 14px !important;
-}
 
-/* Tighter section headings */
+
 #sidebar h3 {
+    color: #d9ad45 !important;
+    border-bottom: 1px solid #303436 !important;
     padding-bottom: 6px !important;
     margin-top: 16px !important;
     margin-bottom: 10px !important;
 }
+
+#sidebar .current-time-heading {
+    color: #d9ad45 !important;
+}
+
+#sidebar p b {
+    color: #d9ad45 !important;
+}
+
+#sidebar .spot-card h3 {
+    color: #dededb !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
 
 /* Reduce space inside individual spot cards */
 #sidebar .spot-card {
@@ -4726,61 +4683,65 @@ body {
     line-height: 1.5;
 }
 
-/* AVSPOT — FLIGHT CONDITIONS */
+/* Simple aviation-style weather information */
 
 #sidebar .flight-conditions-panel {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    background: #202426;
-    border: 1px solid #343c3f;
-    margin: 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: none;
+    border: none;
+    margin: 8px 0;
 }
 
 #sidebar .flight-condition {
     display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 11px 9px;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
     min-width: 0;
 }
 
 #sidebar .flight-condition + .flight-condition {
-    border-left: 1px solid #343c3f;
+    border: none;
 }
 
 #sidebar .flight-condition-label {
     color: #a5aaa7;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.2px;
+    font-size: 12px;
+    font-weight: normal;
+    letter-spacing: 0;
+    min-width: 105px;
 }
 
 #sidebar .flight-condition strong {
     color: #eeeae0;
-    font-size: 19px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: normal;
     white-space: nowrap;
 }
 
 #sidebar .flight-condition small {
     color: #aeb6b5;
-    font-size: 11px;
+    font-size: 12px;
 }
 
+
 #sidebar .flight-weather-description {
-    margin: 8px 0 !important;
-    color: #d9c17d;
-    font-size: 13px;
-    font-weight: 500;
+    color: #e5e5e2 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    margin: 12px 0 10px !important;
 }
+
 
 #sidebar .cloud-breakdown {
     display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 8px 0;
-    border-top: 1px solid #343c3f;
-    border-bottom: 1px solid #343c3f;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 5px 0;
+    border: none;
     color: #a5aaa7;
     font-size: 11px;
     letter-spacing: 0;
@@ -4790,8 +4751,15 @@ body {
     color: #e5e4dd;
     margin-left: 3px;
     font-size: 11px;
+    font-weight: normal;
 }
 
+#sidebar .flight-weather-description {
+    color: #f1f1ef !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    margin: 4px 0 12px !important;
+}
 /* AVSPOT — REFINED, MORE VISIBLE SPOTTING COLOURS */
 
 #sidebar .spot-card.excellent {
@@ -4840,7 +4808,7 @@ body {
 #sidebar .photography-result {
     color: #eeeae0;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 400;
     padding: 4px 0 9px;
 }
 
@@ -4852,6 +4820,8 @@ body {
     line-height: 1.5;
 }
 
+
+
 #sidebar .runway-information {
     margin: 10px 0 14px;
 }
@@ -4859,139 +4829,245 @@ body {
 #sidebar .runway-wind {
     display: flex;
     align-items: baseline;
-    gap: 8px;
+    gap: 9px;
     margin-bottom: 12px;
     color: #a5aaa7;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #sidebar .runway-wind span {
-    font-size: 10px;
+    font-size: 12px;
 }
 
 #sidebar .runway-wind strong {
     color: #e5e4dd;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 500;
 }
 
 #sidebar .runway-wind small {
     color: #929a99;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #sidebar .runway-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
 #sidebar .runway-item {
-    display: grid;
-    grid-template-columns: 34px 1fr 34px;
-    align-items: center;
-    gap: 7px;
+    width: 100%;
 }
 
 #sidebar .runway-strip {
     position: relative;
-    height: 62px;
-    background: #25282a;
-    border: 1px solid #4a4e50;
-    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 58px;
+    padding: 0 13px;
+    box-sizing: border-box;
+    background: transparent;
+    border: 1px solid #697176;
+    border-radius: 2px;
 }
 
-#sidebar .runway-strip.active {
-    background: #2b2d2e;
-    border-color: #766332;
-}
-
-#sidebar .runway-centreline {
+#sidebar .runway-strip::after {
+    content: "";
     position: absolute;
+    left: 50%;
     top: 50%;
-    left: 10px;
-    right: 10px;
-    width: auto;
+    transform: translate(-50%, -50%);
+    width: 65%;
     height: 2px;
-    transform: translateY(-50%);
-
     background: repeating-linear-gradient(
         to right,
-        #d8d8d2 0,
-        #d8d8d2 14px,
-        transparent 14px,
-        transparent 24px
+        #a5aaa7 0px,
+        #a5aaa7 18px,
+        transparent 18px,
+        transparent 30px
     );
-
-    opacity: 0.7;
+    opacity: 0.85;
+    pointer-events: none;
 }
 
-#sidebar .runway-number {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #c7c8c3;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    z-index: 2;
-}
-
-#sidebar .runway-number-top {
-    left: 10px;
-}
-
-#sidebar .runway-number-bottom {
-    right: 10px;
-}
-
-#sidebar .runway-number.active {
-    color: #f5c542;
-}
-
-#sidebar .runway-heading {
+#sidebar .runway-end {
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    color: #a5aaa7;
-    font-size: 13px;
+    gap: 2px;
+    color: #dfe2e2;
 }
 
-#sidebar .runway-heading span {
-    color: #d4d5d0;
-    font-size: 14px;
+#sidebar .runway-end strong {
+    font-size: 16px;
     font-weight: 600;
 }
 
-#sidebar .runway-heading span.active {
-    color: #f5c542;
-}
-
-#sidebar .runway-heading small {
-    color: #858d8d;
+#sidebar .runway-end small {
+    color: #929a9d;
     font-size: 10px;
 }
 
-#sidebar .runway-heading-bottom {
+#sidebar .runway-end-right {
     text-align: right;
 }
+
+#sidebar .runway-end.active strong {
+    color: #ffffff;
+}
+
 
 #sidebar .active-runway-display {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 10px;
-    padding-top: 9px;
-    border-top: 1px solid #343a3c;
+    margin-top: 13px;
+    padding-top: 10px;
 }
 
 #sidebar .active-runway-display span {
-    color: #929a99;
-    font-size: 10px;
+    color: #a5aaa7;
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
 }
 
 #sidebar .active-runway-display strong {
-    color: #f5c542;
+    color: #d9ad45;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
+}
+
+/* AVSPOT — PLAIN ACCOUNT LINKS */
+
+#loggedInScreen {
+    text-align: left !important;
+    align-items: flex-start !important;
+}
+
+#loggedInScreen button,
+#loggedInScreen a {
+    display: inline !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+
+    padding: 0 !important;
+    margin: 0 12px 0 0 !important;
+
+    background: none !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+
+    text-align: left !important;
+    font-weight: normal !important;
+    cursor: pointer;
+}
+
+#loggedInScreen button::before,
+#loggedInScreen button::after {
+    display: none !important;
+    content: none !important;
+}
+
+#loggedInScreen #loggedInUsername,
+#loggedInScreen #loggedInEmail {
+    text-align: left !important;
+}
+
+#loggedInScreen #upgradePlusButton,
+#loggedInScreen #planeLogButton {
+    color: #f5c542 !important;
+}
+
+#loggedInScreen #cancelPlusButton,
+#loggedInScreen #logoutButton,
+#loggedInScreen .delete-account-btn {
+    color: #aaa !important;
+}
+
+#loggedInScreen button:hover,
+#loggedInScreen a:hover {
+    color: #f5c542 !important;
+}
+
+#loggedInScreen #addAirportButton,
+#loggedInScreen #add-airshow-button,
+#loggedInScreen button[onclick*="add-low-flying"] {
+    display: block !important;
+    margin: 6px 0 !important;
+    text-align: left !important;
+}
+
+/* Account panel refinements */
+
+/* Plane Log link — neutral text */
+#loggedInScreen #planeLogButton {
+    color: #eee !important;
+}
+
+/* Remove the unnecessary account heading */
+#accountWelcome {
+    display: none !important;
+}
+
+/* Delete account — subtle red text, no outline */
+#loggedInScreen .delete-account-btn {
+    color: #c66b6b !important;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    font-weight: normal !important;
+}
+
+/* Prevent yellow hover styling */
+#loggedInScreen .delete-account-btn:hover {
+    color: #e28b8b !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+#accountWelcome {
+    display: none !important;
+}
+
+#loggedInScreen h3,
+#loggedInScreen h4 {
+    color: var(--av-amber) !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    margin: 18px 0 9px 0 !important;
+    text-align: left !important;
+}
+
+#loggedInScreen #upgradePlusButton {
+    color: var(--av-amber) !important;
+    font-weight: normal !important;
+}
+
+/* Tighten email-to-Plus spacing */
+#loggedInScreen #loggedInEmail {
+    margin-bottom: 7px !important;
+}
+
+#loggedInScreen #upgradePlusButton {
+    margin-top: 0 !important;
+}
+
+/* Separate Cancel Subscription from Plane Log */
+#loggedInScreen #cancelPlusButton {
+    margin-bottom: 18px !important;
+}
+
+#loggedInScreen #planeLogButton {
+    margin-top: 0 !important;
 }

@@ -593,20 +593,21 @@ oninput="changeSunTime()"
         </svg>
     </div>
 
+    <div class="account-details">
     <h2 id="loggedInUsername">Your Account</h2>
-
     <p id="loggedInEmail"></p>
+</div>
 
 <button
     id="upgradePlusButton"
     onclick="upgradeToAvspotPlus()"
 >
     <span class="plusButtonTitle">
-        ⭐ Get Avspot Plus - £2.99
+        Get Avspot Plus - £2.99
     </span>
 
     <span class="plusButtonSubtitle">
-        £2.99 one-time payment
+        Unlock additional features · £2.99
     </span>
 </button>
 
@@ -620,34 +621,42 @@ oninput="changeSunTime()"
     Cancel Subscription
 </button>
 
-<button
-    type="button"
-    id="planeLogButton"
-    class="account-add-airport-btn"
-    onclick="window.location.href='/planelogs'"
->
-    Plane Log
-</button>
+<div class="account-main-feature">
+    <h3>Plane Log</h3>
 
-<button id="addAirportButton" class="account-add-airport-btn">
-    Submit an Airport
-</button>
+    <button
+        type="button"
+        id="planeLogButton"
+        class="account-add-airport-btn"
+        onclick="window.location.href='/planelogs'"
+    >
+        View your Plane Log →
+    </button>
+</div>
 
-<button
-    type="button"
-    class="account-add-airport-btn add-airshow-button"
-    onclick="window.location.href='add-airshow.html'"
->
-    Submit an Airshow
-</button>
+<div class="account-section">
+    <h3>Contribute to Avspot</h3>
 
-<button
-    type="button"
-    class="account-add-airport-btn"
-    onclick="window.location.href='/add-low-flying/'"
->
-    Submit a Low Flying Area
-</button>
+    <button id="addAirportButton" class="account-add-airport-btn">
+        Submit an Airport
+    </button>
+
+    <button
+        type="button"
+        class="account-add-airport-btn add-airshow-button"
+        onclick="window.location.href='add-airshow.html'"
+    >
+        Submit an Airshow
+    </button>
+
+    <button
+        type="button"
+        class="account-add-airport-btn"
+        onclick="window.location.href='/add-low-flying/'"
+    >
+        Submit a Low Flying Area
+    </button>
+</div>
 
 <button id="logoutButton" class="account-register-btn">
     Log out
@@ -1295,12 +1304,13 @@ ${airport.airportCredits?.[currentAirportPhotoIndex] || ""}
 
 <hr>
 
+
 <h3>Runway Information</h3>
 
 <div class="runway-information">
 
     <div class="runway-wind">
-        <span>WIND</span>
+        <span>Wind</span>
         <strong>${weather.windDirection}°</strong>
         <small>${weather.windSpeed} km/h</small>
     </div>
@@ -1324,32 +1334,18 @@ ${airport.airportCredits?.[currentAirportPhotoIndex] || ""}
             
             <div class="runway-item">
 
-                <div class="runway-heading">
-                    <span class="${isActive1 ? "active" : ""}">
-                        ${runway1}
-                    </span>
-                    <small>${runway.heading1}°</small>
-                </div>
+                <div class="runway-strip">
 
-                <div class="runway-strip ${isActive1 || isActive2 ? "active" : ""}">
+                    <div class="runway-end ${isActive1 ? "active" : ""}">
+                        <strong>${runway1}</strong>
+                        <small>${runway.heading1}°</small>
+                    </div>
 
-                    <div class="runway-centreline"></div>
+                    <div class="runway-end runway-end-right ${isActive2 ? "active" : ""}">
+                        <strong>${runway2}</strong>
+                        <small>${runway.heading2}°</small>
+                    </div>
 
-                    <span class="runway-number runway-number-top ${isActive1 ? "active" : ""}">
-                        ${runway1}
-                    </span>
-
-                    <span class="runway-number runway-number-bottom ${isActive2 ? "active" : ""}">
-                        ${runway2}
-                    </span>
-
-                </div>
-
-                <div class="runway-heading runway-heading-bottom">
-                    <small>${runway.heading2}°</small>
-                    <span class="${isActive2 ? "active" : ""}">
-                        ${runway2}
-                    </span>
                 </div>
 
             </div>
@@ -1361,11 +1357,13 @@ ${airport.airportCredits?.[currentAirportPhotoIndex] || ""}
     </div>
 
     <div class="active-runway-display">
-        <span>ACTIVE RUNWAY</span>
+        <span>Active runway</span>
         <strong>${activeRunway || "—"}</strong>
     </div>
 
 </div>
+
+
 
 <hr>
 
@@ -1463,29 +1461,33 @@ spot.lighting.stars
 
 <hr>
 
-<h3>Flight Conditions</h3>
+
+<h3>Weather</h3>
+
+<p class="flight-weather-description">
+    ${escapeHtml(weather.description || "Weather information unavailable.")}
+</p>
 
 <div class="flight-conditions-panel">
+
     <div class="flight-condition">
-        <span class="flight-condition-label">TEMPERATURE</span>
+        <span class="flight-condition-label">Temperature</span>
         <strong>${weather.temperature}°C</strong>
     </div>
 
     <div class="flight-condition">
-        <span class="flight-condition-label">WIND</span>
+        <span class="flight-condition-label">Wind</span>
         <strong>${weather.windDirection}°</strong>
         <small>${weather.windSpeed} km/h</small>
     </div>
 
     <div class="flight-condition">
-        <span class="flight-condition-label">CLOUD</span>
+        <span class="flight-condition-label">Cloud cover</span>
         <strong>${weather.cloudCover}%</strong>
     </div>
+
 </div>
 
-<p class="flight-weather-description">
-    ${escapeHtml(weather.description || "Weather information unavailable.")}
-</p>
 
 <div class="cloud-breakdown">
     <span>LOW <b>${weather.lowCloud}%</b></span>
@@ -3676,33 +3678,29 @@ else{
 
         <hr>
 
-
-        
-<h3>Flight Conditions</h3>
+<p class="flight-weather-description">
+    ${escapeHtml(weather.description || "Weather information unavailable.")}
+</p>
 
 <div class="flight-conditions-panel">
 
     <div class="flight-condition">
-        <span class="flight-condition-label">TEMPERATURE</span>
+        <span class="flight-condition-label">Temperature</span>
         <strong>${weather.temperature}°C</strong>
     </div>
 
     <div class="flight-condition">
-        <span class="flight-condition-label">WIND</span>
+        <span class="flight-condition-label">Wind</span>
         <strong>${weather.windDirection}°</strong>
         <small>${weather.windSpeed} km/h</small>
     </div>
 
     <div class="flight-condition">
-        <span class="flight-condition-label">CLOUD</span>
+        <span class="flight-condition-label">Cloud cover</span>
         <strong>${weather.cloudCover}%</strong>
     </div>
 
 </div>
-
-<p class="flight-weather-description">
-    ${escapeHtml(weather.description || "Weather information unavailable.")}
-</p>
 
 <div class="cloud-breakdown">
     <span>LOW <b>${weather.lowCloud}%</b></span>
@@ -3754,10 +3752,10 @@ else{
 
 
         <p>
-            <b>Current Time</b>
-        </p>
+    <b class="current-time-heading">Current Time</b>
+</p>
 
-        <p id="currentTime"></p>
+<p id="currentTime"></p>
 
     `;
 
@@ -4554,7 +4552,7 @@ function showAirshowsLocked() {
             </p>
 
             <p class="plusLockedPrice">
-    £2.99 one-time payment
+    Unlock additional features · £2.99
 </p>
 
             <button
@@ -5807,7 +5805,7 @@ async function upgradeToAvspotPlus(){
             button.disabled = false;
 
             button.innerText =
-                "⭐ Get Avspot Plus - £2.99";
+                "Get Avspot Plus - £2.99";
 
         }
 
@@ -10349,11 +10347,11 @@ ${
 
             upgradeButton.innerHTML = `
                 <span class="plusButtonTitle">
-                    ⭐ Get Avspot Plus - £2.99
+                    Get Avspot Plus - £2.99
                 </span>
 
                 <span class="plusButtonSubtitle">
-                    £2.99 one-time payment
+                    Unlock additional features · £2.99
                 </span>
             `;
 
