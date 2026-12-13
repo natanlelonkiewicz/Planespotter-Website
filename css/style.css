@@ -4997,10 +4997,7 @@ body {
     color: #eee !important;
 }
 
-/* Remove the unnecessary account heading */
-#accountWelcome {
-    display: none !important;
-}
+
 
 /* Delete account — subtle red text, no outline */
 #loggedInScreen .delete-account-btn {
@@ -5022,9 +5019,7 @@ body {
     outline: none !important;
     box-shadow: none !important;
 }
-#accountWelcome {
-    display: none !important;
-}
+
 
 #loggedInScreen h3,
 #loggedInScreen h4 {
@@ -5056,15 +5051,4 @@ body {
 
 #loggedInScreen #planeLogButton {
     margin-top: 0 !important;
-}
-
-@media (max-width: 768px) {
-    #accountPopup.open {
-        display: block !important;
-        width: 320px !important;
-        min-height: 300px !important;
-        height: auto !important;
-        overflow: visible !important;
-        padding: 25px !important;
-    }
 }
