@@ -5067,10 +5067,4 @@ body {
         overflow: visible !important;
         padding: 25px !important;
     }
-
-    #accountPopup #accountWelcome {
-        display: block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-    }
 }
