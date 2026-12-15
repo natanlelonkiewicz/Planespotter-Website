@@ -5052,3 +5052,43 @@ body {
 #loggedInScreen #planeLogButton {
     margin-top: 0 !important;
 }
+
+
+/* Community airport radio frequency table */
+.airport-frequencies-section .frequency-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.95rem;
+}
+
+.airport-frequencies-section .frequency-table th,
+.airport-frequencies-section .frequency-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: left;
+}
+
+.airport-frequencies-section .frequency-table th {
+    width: 55%;
+    font-weight: 600;
+}
+
+.airport-frequencies-section .frequency-table td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.airport-frequencies-section .frequency-table .frequency-notes-row td {
+    padding-top: 0;
+    color: #b8b8b8;
+    font-size: 0.85rem;
+    text-align: left;
+    white-space: normal;
+}
+
+.airport-frequencies-section .frequency-table tr:last-child th,
+.airport-frequencies-section .frequency-table tr:last-child td {
+    border-bottom: 0;
+}
