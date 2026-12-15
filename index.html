@@ -1385,24 +1385,30 @@ ${airport.community ? `
         ${canViewAirportFrequencies
             ? (
                 airport.frequencies && airport.frequencies.length
-                    ? airport.frequencies.map(function(item){
+                    ? `
+                        <table class="frequency-table">
+                            <tbody>
+                                ${airport.frequencies.map(function(item){
 
-                        return `
-                            <div class="frequency-entry">
+                                    return `
+                                        <tr>
+                                            <th scope="row">${escapeHtml(item.service || "Unknown service")}</th>
+                                            <td>${escapeHtml(String(item.frequency || ""))} MHz</td>
+                                        </tr>
+                                        ${item.notes
+                                            ? `
+                                                <tr class="frequency-notes-row">
+                                                    <td colspan="2">${escapeHtml(item.notes)}</td>
+                                                </tr>
+                                            `
+                                            : ""
+                                        }
+                                    `;
 
-                                <strong>${escapeHtml(item.service || "Unknown service")}</strong>
-
-                                <p>${escapeHtml(String(item.frequency || ""))} MHz</p>
-
-                                ${item.notes
-                                    ? `<small>${escapeHtml(item.notes)}</small>`
-                                    : ""
-                                }
-
-                            </div>
-                        `;
-
-                    }).join("")
+                                }).join("")}
+                            </tbody>
+                        </table>
+                    `
                     : "<p>No radio frequencies listed.</p>"
             )
             : `
