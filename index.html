@@ -6140,7 +6140,67 @@ airshowSpotMarkers = [];
 
         }
 
+        if(submission){
 
+            const {
+                data: { user }
+            } = await supabaseClient.auth.getUser();
+
+            if(user){
+
+                const {
+                    data: profile,
+                    error: profileError
+                } = await supabaseClient
+                    .from("profiles")
+                    .select("role")
+                    .eq("id", user.id)
+                    .single();
+
+                if(profileError){
+
+                    console.error(
+                        "Could not check airport frequency access:",
+                        profileError
+                    );
+
+                }
+                else if(
+                    profile?.role === "plus" ||
+                    profile?.role === "admin"
+                ){
+
+                    canViewAirportFrequencies = true;
+
+                    const {
+                        data: frequencyData,
+                        error: frequencyError
+                    } = await supabaseClient
+                        .from("airport_frequencies")
+                        .select("frequencies")
+                        .eq("airport_id", submission.id)
+                        .maybeSingle();
+
+                    if(frequencyError){
+
+                        console.error(
+                            "Could not load protected frequencies:",
+                            frequencyError
+                        );
+
+                    }
+                    else{
+
+                        protectedFrequencies =
+                            frequencyData?.frequencies || [];
+
+                    }
+
+                }
+
+            }
+
+        }
 
         if(submission){
 
@@ -6185,6 +6245,9 @@ airshowSpotMarkers = [];
 
         commonAircraft:
             submission.common_aircraft || "",
+
+        frequencies:
+            protectedFrequencies,
 
         flightRadius:
             50,
@@ -6314,71 +6377,6 @@ if (spotId) {
         );
 
     }
-
-if(submission){
-
-    const {
-        data: {
-            user
-        }
-    } = await supabaseClient.auth.getUser();
-
-    if(user){
-
-        const {
-            data: profile,
-            error: profileError
-        } = await supabaseClient
-            .from("profiles")
-            .select("role")
-            .eq("id", user.id)
-            .single();
-
-        if(profileError){
-
-            console.error(
-                "Could not check airport frequency access:",
-                profileError
-            );
-
-        }
-        else if(
-            profile?.role === "plus" ||
-            profile?.role === "admin"
-        ){
-
-            canViewAirportFrequencies = true;
-
-            const {
-                data: frequencyData,
-                error: frequencyError
-            } = await supabaseClient
-                .from("airport_frequencies")
-                .select("frequencies")
-                .eq("airport_id", submission.id)
-                .maybeSingle();
-
-            if(frequencyError){
-
-                console.error(
-                    "Could not load protected frequencies:",
-                    frequencyError
-                );
-
-            }
-            else{
-
-                protectedFrequencies =
-                    frequencyData?.frequencies || [];
-
-            }
-
-        }
-
-    }
-
-}
-
 
 }
 
