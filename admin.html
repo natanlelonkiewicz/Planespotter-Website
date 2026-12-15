@@ -388,6 +388,41 @@ async function loadSubmissions(){
 
 }
 
+
+function buildAirportFrequenciesPreview(frequencies){
+
+    const items = Array.isArray(frequencies)
+        ? frequencies
+        : [];
+
+    if(!items.length){
+
+        return "<p>None submitted.</p>";
+
+    }
+
+    return items.map(function(item){
+
+        return `
+            <div class="preview-card">
+
+                <b>${escapeHtml(item.service || "Unknown service")}</b>
+
+                <p>${escapeHtml(String(item.frequency || ""))} MHz</p>
+
+                ${item.notes
+                    ? "<p>" + escapeHtml(item.notes) + "</p>"
+                    : ""
+                }
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
 async function loadAirportEditSubmissions(){
 
     const container =
@@ -472,13 +507,42 @@ async function loadAirportEditSubmissions(){
 
                 }
 
+                // Load current frequencies from the protected table.
+                const {
+                    data: frequencyData,
+                    error: frequencyError
+                } =
+                    await supabaseClient
+                        .from("airport_frequencies")
+                        .select("frequencies")
+                        .eq(
+                            "airport_id",
+                            submission.airport_id
+                        )
+                        .maybeSingle();
+
+                if(frequencyError){
+
+                    console.error(
+                        "Error loading protected airport frequencies:",
+                        frequencyError
+                    );
+
+                }
+
                 return {
 
                     submission:
                         submission,
 
                     airport:
-                        airportData || null
+                        airportData || null,
+
+                    frequencies:
+                        frequencyData?.frequencies || [],
+
+                    frequencyError:
+                        frequencyError
 
                 };
 
@@ -495,6 +559,13 @@ async function loadAirportEditSubmissions(){
 
                 const airportData =
                     item.airport;
+
+                const currentFrequencies =
+                    item.frequencyError
+                        ? "<p>Could not load current frequencies.</p>"
+                        : buildAirportFrequenciesPreview(
+                            item.frequencies
+                        );
 
                 return `
 
@@ -553,6 +624,20 @@ async function loadAirportEditSubmissions(){
                         </p>
 
                         <p>
+                            <b>Current Frequencies:</b>
+                        </p>
+
+                        ${currentFrequencies}
+
+                        <p>
+                            <b>Proposed Frequencies:</b>
+                        </p>
+
+                        ${buildAirportFrequenciesPreview(
+                            submission.proposed_frequencies
+                        )}
+
+                        <p>
                             <b>Submitted:</b>
                             ${new Date(
                                 submission.created_at
@@ -561,23 +646,23 @@ async function loadAirportEditSubmissions(){
 
                         <div class="admin-submission-buttons">
 
-    <button
-        class="approve-button"
-        type="button"
-        onclick="approveAirportEdit('${submission.id}')"
-    >
-        ✅ Approve
-    </button>
+                            <button
+                                class="approve-button"
+                                type="button"
+                                onclick="approveAirportEdit('${submission.id}')"
+                            >
+                                ✅ Approve
+                            </button>
 
-    <button
-        class="reject-button"
-        type="button"
-        onclick="rejectAirportEdit('${submission.id}')"
-    >
-        ❌ Reject
-    </button>
+                            <button
+                                class="reject-button"
+                                type="button"
+                                onclick="rejectAirportEdit('${submission.id}')"
+                            >
+                                ❌ Reject
+                            </button>
 
-</div>
+                        </div>
 
                     </div>
 
@@ -643,6 +728,56 @@ async function approveAirportEdit(id){
 
         }
 
+        // Use newly proposed frequencies when supplied.
+        // Otherwise, preserve any legacy public frequencies.
+        const proposedFrequencies =
+            Array.isArray(editSubmission.proposed_frequencies)
+                ? editSubmission.proposed_frequencies
+                : null;
+
+        const existingPublicFrequencies =
+            Array.isArray(airportSubmission.frequencies)
+                ? airportSubmission.frequencies
+                : [];
+
+        const frequenciesToSave =
+            proposedFrequencies !== null
+                ? proposedFrequencies
+                : existingPublicFrequencies.length > 0
+                    ? existingPublicFrequencies
+                    : null;
+
+        // Save frequencies securely before clearing the public column.
+        if(frequenciesToSave !== null){
+
+            const {
+                error: frequencyError
+            } =
+                await supabaseClient
+                    .from("airport_frequencies")
+                    .upsert({
+
+                        airport_id: airportSubmission.id,
+                        frequencies: frequenciesToSave
+
+                    }, {
+                        onConflict: "airport_id"
+                    });
+
+            if(frequencyError){
+
+                console.error(
+                    "Error saving protected frequencies:",
+                    frequencyError
+                );
+
+                throw frequencyError;
+
+            }
+
+        }
+
+        // Update airport details and clear public frequencies.
         const {
             error: updateError
         } =
@@ -651,7 +786,9 @@ async function approveAirportEdit(id){
                 .update({
 
                     common_aircraft:
-                        editSubmission.proposed_common_aircraft
+                        editSubmission.proposed_common_aircraft,
+
+                    frequencies: []
 
                 })
                 .eq(
@@ -670,6 +807,7 @@ async function approveAirportEdit(id){
 
         }
 
+        // Mark the edit as approved.
         const {
             error: statusError
         } =
@@ -717,6 +855,7 @@ async function approveAirportEdit(id){
     }
 
 }
+
 
 async function rejectAirportEdit(id){
 
@@ -2401,7 +2540,6 @@ function escapeAttribute(value){
 
 
 
-
 async function approveSubmission(id){
 
     if(!confirm(
@@ -2412,50 +2550,95 @@ async function approveSubmission(id){
 
     }
 
-
+    // Load the submitted frequencies first.
     const {
-        error
+        data: submission,
+        error: loadError
     } = await supabaseClient
-
         .from("airport_submissions")
+        .select("frequencies")
+        .eq("id", id)
+        .single();
 
-        .update({
-
-            status:"approved"
-
-        })
-
-        .eq(
-            "id",
-            id
-        );
-
-
-    if(error){
+    if(loadError){
 
         console.error(
-            "Approval error:",
-            error
+            "Could not load airport frequencies:",
+            loadError
         );
 
         alert(
-            "Could not approve submission."
+            "Could not load airport submission."
         );
 
         return;
 
     }
 
+    // Save frequencies in the protected table.
+    const {
+        error: frequencyError
+    } = await supabaseClient
+        .from("airport_frequencies")
+        .upsert({
+
+            airport_id: id,
+            frequencies: submission.frequencies || []
+
+        }, {
+            onConflict: "airport_id"
+        });
+
+    if(frequencyError){
+
+        console.error(
+            "Could not save protected frequencies:",
+            frequencyError
+        );
+
+        alert(
+            "Could not securely save frequencies. Airport was not approved."
+        );
+
+        return;
+
+    }
+
+    // Clear the public frequencies column and approve.
+    const {
+        error: approvalError
+    } = await supabaseClient
+        .from("airport_submissions")
+        .update({
+
+            frequencies: [],
+            status: "approved"
+
+        })
+        .eq("id", id);
+
+    if(approvalError){
+
+        console.error(
+            "Approval error:",
+            approvalError
+        );
+
+        alert(
+            "Frequencies were saved securely, but the airport was not approved. Please retry."
+        );
+
+        return;
+
+    }
 
     alert(
         "Airport approved."
     );
 
-
     loadSubmissions();
 
 }
-
 
 
 
