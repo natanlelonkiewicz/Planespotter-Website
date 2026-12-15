@@ -1,8 +1,10 @@
 const runwaysContainer = document.getElementById("runwaysContainer");
 const spotsContainer = document.getElementById("spotsContainer");
+const frequenciesContainer = document.getElementById("frequenciesContainer");
 
 const addRunwayButton = document.getElementById("addRunwayButton");
 const addSpotButton = document.getElementById("addSpotButton");
+const addFrequencyButton = document.getElementById("addFrequencyButton");
 
 
 
@@ -242,6 +244,53 @@ function addSpot() {
 
 
 addSpotButton.addEventListener("click", addSpot);
+
+
+function addFrequency() {
+
+    const frequencyCard = document.createElement("div");
+
+    frequencyCard.className = "frequency-form-card";
+
+    frequencyCard.innerHTML = `
+        <button
+            type="button"
+            class="remove-item-button"
+        >
+            Remove
+        </button>
+
+        <label>Service / Channel</label>
+        <input
+            type="text"
+            class="frequency-service"
+            placeholder="e.g. Tower, Ground, ATIS"
+        >
+
+        <label>Frequency (MHz)</label>
+        <input
+            type="text"
+            class="frequency-value"
+            placeholder="e.g. 118.300"
+        >
+
+        <label>Notes (optional)</label>
+        <input
+            type="text"
+            class="frequency-notes"
+            placeholder="e.g. Main runway and approach information"
+        >
+    `;
+
+    frequencyCard
+        .querySelector(".remove-item-button")
+        .addEventListener("click", () => frequencyCard.remove());
+
+    frequenciesContainer.appendChild(frequencyCard);
+}
+
+
+addFrequencyButton.addEventListener("click", addFrequency);
 
 
 
@@ -718,6 +767,36 @@ async function loadAirportSubmissionForEditing(
     "commonAircraft"
 ).value =
     data.common_aircraft || "";
+
+
+        /*
+         * Recreate radio frequencies
+         */
+
+        frequenciesContainer.innerHTML = "";
+
+        const savedFrequencies =
+            Array.isArray(data.frequencies)
+            ? data.frequencies
+            : [];
+
+        savedFrequencies.forEach((frequency) => {
+
+            addFrequency();
+
+            const card =
+                frequenciesContainer.lastElementChild;
+
+            card.querySelector(".frequency-service").value =
+                frequency.service || "";
+
+            card.querySelector(".frequency-value").value =
+                frequency.frequency || "";
+
+            card.querySelector(".frequency-notes").value =
+                frequency.notes || "";
+
+        });
 
 
         /*
@@ -1209,6 +1288,32 @@ airportSubmissionForm.addEventListener("submit", async (event) => {
     document.getElementById("commonAircraft").value.trim();
 
 
+        const frequencies = [];
+
+        document
+            .querySelectorAll(".frequency-form-card")
+            .forEach(card => {
+
+                const service =
+                    card.querySelector(".frequency-service").value.trim();
+
+                const frequency =
+                    card.querySelector(".frequency-value").value.trim();
+
+                const notes =
+                    card.querySelector(".frequency-notes").value.trim();
+
+                if (service || frequency || notes) {
+                    frequencies.push({
+                        service,
+                        frequency,
+                        notes
+                    });
+                }
+
+            });
+
+
         const runways = [];
 
         document
@@ -1511,6 +1616,9 @@ if(editingAirportSubmissionId){
         common_aircraft:
         commonAircraft,
 
+        frequencies:
+            frequencies,
+
         runways:
             runways,
 
@@ -1623,6 +1731,9 @@ else{
                 common_aircraft:
             commonAircraft,
 
+                frequencies:
+                    frequencies,
+
                 runways:
                     runways,
 
@@ -1704,6 +1815,7 @@ airportSubmissionForm.reset();
 
         runwaysContainer.innerHTML = "";
         spotsContainer.innerHTML = "";
+        frequenciesContainer.innerHTML = "";
 
         spotNumber = 0;
 
