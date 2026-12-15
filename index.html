@@ -3901,6 +3901,8 @@ function openAirportEdit(){
     placeholder="e.g. Typhoon, F-35B, A400M, Hawk T2"
 >
 
+${currentAirportData.community ? '<hr><h3>Radio Frequencies</h3><p style="font-size:13px; opacity:0.8;">Suggest new or corrected airport radio frequencies. These will only appear after review.</p><div id="airportEditFrequencies"></div><button type="button" onclick="addAirportEditFrequency()">+ Add Frequency</button>' : ''}
+
 <hr>
 
 <h3>What else needs changing?</h3>
@@ -3937,6 +3939,36 @@ function openAirportEdit(){
 
     `;
 
+    if(currentAirportData.community){
+        const frequencies = Array.isArray(currentAirportData.frequencies) ? currentAirportData.frequencies : [];
+        if(frequencies.length){
+            frequencies.forEach(function(item){
+                addAirportEditFrequency(item.service || "", item.frequency || "", item.notes || "");
+            });
+        } else {
+            addAirportEditFrequency();
+        }
+    }
+
+}
+
+function addAirportEditFrequency(service = "", frequency = "", notes = ""){
+    const container = document.getElementById("airportEditFrequencies");
+    if(!container) return;
+
+    const row = document.createElement("div");
+    row.className = "airport-frequency-edit-row";
+    row.style.marginBottom = "12px";
+    row.innerHTML =
+        '<input type="text" class="airshow-edit-textarea frequency-service" placeholder="Service / channel (e.g. Tower)" value="' + escapeHtml(service) + '">' +
+        '<input type="number" step="0.001" class="airshow-edit-textarea frequency-value" placeholder="Frequency MHz (e.g. 118.500)" value="' + escapeHtml(frequency) + '">' +
+        '<input type="text" class="airshow-edit-textarea frequency-notes" placeholder="Notes (optional)" value="' + escapeHtml(notes) + '">' +
+        '<button type="button" class="remove-frequency-button">Remove</button>';
+
+    row.querySelector(".remove-frequency-button").addEventListener("click", function(){
+        row.remove();
+    });
+    container.appendChild(row);
 }
 
 function cancelAirportEdit(){
@@ -4015,6 +4047,18 @@ const proposedChanges =
         .value
         .trim();
 
+const proposedFrequencies = Array.from(
+    document.querySelectorAll("#airportEditFrequencies .airport-frequency-edit-row")
+).map(function(row){
+    return {
+        service: row.querySelector(".frequency-service").value.trim(),
+        frequency: row.querySelector(".frequency-value").value.trim(),
+        notes: row.querySelector(".frequency-notes").value.trim()
+    };
+}).filter(function(item){
+    return item.service && item.frequency;
+});
+
         const {
             error
         } =
@@ -4033,6 +4077,9 @@ const proposedChanges =
 
     proposed_changes:
         proposedChanges,
+
+    proposed_frequencies:
+        proposedFrequencies,
 
     status:
         "pending"
@@ -6074,6 +6121,9 @@ airshowSpotMarkers = [];
 
         commonAircraft:
             submission.common_aircraft || "",
+
+        frequencies:
+            Array.isArray(submission.frequencies) ? submission.frequencies : [],
 
         flightRadius:
             50,
