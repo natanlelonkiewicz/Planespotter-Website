@@ -5071,7 +5071,11 @@ body {
 
 .airport-frequencies-section .frequency-table th {
     width: 55%;
-    font-weight: 600;
+    font-weight: 400;
+}
+
+.airport-frequencies-section summary {
+    font-weight: 400;
 }
 
 .airport-frequencies-section .frequency-table td {
