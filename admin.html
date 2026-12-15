@@ -1988,6 +1988,19 @@ function buildSubmissionPreview(submission){
 
     html += `
 
+    <div class="preview-section">
+
+        <h4>📻 Radio Frequencies</h4>
+
+        ${buildFrequenciesPreview(submission.frequencies)}
+
+    </div>
+
+    `;
+
+
+    html += `
+
     <div class="admin-submission-buttons">
 
         <button
@@ -2014,6 +2027,73 @@ function buildSubmissionPreview(submission){
 }
 
 
+
+
+function buildFrequenciesPreview(frequencies){
+
+    let data = frequencies || [];
+
+    if(typeof data === "string"){
+
+        try{
+
+            data = JSON.parse(data);
+
+        }
+        catch(error){
+
+            return `
+                <div class="no-image">
+                    Could not read submitted frequencies.
+                </div>
+            `;
+
+        }
+
+    }
+
+    if(!Array.isArray(data) || data.length === 0){
+
+        return `
+            <div class="no-image">
+                No radio frequencies submitted.
+            </div>
+        `;
+
+    }
+
+    return data.map(function(item, index){
+
+        return `
+
+            <div class="preview-card">
+
+                <b>
+                    Frequency ${index + 1}
+                </b>
+
+                <p>
+                    <b>Service:</b>
+                    ${escapeHtml(item.service || "—")}
+                </p>
+
+                <p>
+                    <b>Frequency:</b>
+                    ${escapeHtml(item.frequency || "—")} MHz
+                </p>
+
+                <p>
+                    <b>Notes:</b>
+                    ${escapeHtml(item.notes || "—")}
+                </p>
+
+            </div>
+
+        `;
+
+    }).join("");
+
+}
 
 
 function buildRunwaysPreview(runways){
