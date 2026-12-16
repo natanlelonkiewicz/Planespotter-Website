@@ -1374,12 +1374,13 @@ ${airport.airportCredits?.[currentAirportPhotoIndex] || ""}
 ${airport.commonAircraft || ""}
 </p>
 
+<hr>
 
 ${airport.community ? `
     <details class="airport-frequencies-section">
 
         <summary>
-            Radio Frequencies ${canViewAirportFrequencies ? "" : "🔒"}
+            Radio Frequencies ${canViewAirportFrequencies ? "" : " "}
         </summary>
 
         ${canViewAirportFrequencies
