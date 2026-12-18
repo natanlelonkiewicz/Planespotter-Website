@@ -4538,12 +4538,15 @@ body {
 
 
 
-#sidebar h3 {
+#sidebar h3,
+#sidebar .airport-frequencies-section summary {
     color: #d9ad45 !important;
-    border-bottom: 1px solid #303436 !important;
-    padding-bottom: 6px !important;
-    margin-top: 16px !important;
-    margin-bottom: 10px !important;
+    font-size: 1.05rem !important;
+    font-weight: 400 !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 18px 0 9px 8px !important;
+    line-height: 1.25;
 }
 
 #sidebar .current-time-heading {
