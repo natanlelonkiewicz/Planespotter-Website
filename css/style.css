@@ -4541,7 +4541,7 @@ body {
 #sidebar h3,
 #sidebar .airport-frequencies-section summary {
     color: #ffffff !important;
-    font-size: 1.1rem !important;
+    font-size: 1.2rem !important;
     font-weight: 400 !important;
     border: 0 !important;
     padding: 0 !important;
@@ -5103,5 +5103,34 @@ body {
 
 /* Sidebar information text — slightly softer than pure white */
 #sidebar p {
+    color: #d6d6d6;
+}
+
+
+/* Sidebar typography: clearer headings and consistent information text */
+#sidebar p,
+#sidebar .airport-details,
+#sidebar .airport-frequencies-section .frequency-table th,
+#sidebar .airport-frequencies-section .frequency-table td,
+#sidebar .airport-frequencies-section .frequency-table .frequency-notes-row td,
+#sidebar .best-spot p,
+#sidebar .spot-card p,
+#sidebar .flight-condition-label,
+#sidebar .flight-condition strong,
+#sidebar .flight-condition small,
+#sidebar .cloud-breakdown,
+#sidebar .cloud-breakdown b,
+#sidebar .runway-wind,
+#sidebar .runway-wind span,
+#sidebar .runway-wind strong,
+#sidebar .runway-wind small {
+    font-size: 13px !important;
+}
+
+#sidebar p,
+#sidebar .airport-details,
+#sidebar .airport-frequencies-section .frequency-table th,
+#sidebar .airport-frequencies-section .frequency-table td,
+#sidebar .best-spot p {
     color: #d6d6d6;
 }
