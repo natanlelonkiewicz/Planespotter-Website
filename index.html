@@ -1303,7 +1303,6 @@ ${airport.airportCredits?.[currentAirportPhotoIndex] || ""}
 
 </div>
 
-<hr>
 
 
 <h3>Runway Information</h3>
@@ -1366,7 +1365,6 @@ ${airport.airportCredits?.[currentAirportPhotoIndex] || ""}
 
 
 
-<hr>
 
 <h3>Common Aircraft</h3>
 
@@ -1374,7 +1372,6 @@ ${airport.airportCredits?.[currentAirportPhotoIndex] || ""}
 ${airport.commonAircraft || ""}
 </p>
 
-<hr>
 
 ${airport.community ? `
     <details class="airport-frequencies-section">
@@ -1431,7 +1428,6 @@ ${airport.community ? `
 
 
 
-<hr>
 
 
 <h3>Best Spot Right Now</h3>
@@ -1451,7 +1447,6 @@ ${airport.community ? `
     }
 </div>
 
-<hr>
 
 
 <h3>Best Spotting Locations</h3>
@@ -1517,7 +1512,6 @@ spot.lighting.stars
 
 }).join("")}
 
-<hr>
 
 
 <h3>Weather</h3>
@@ -1553,27 +1547,9 @@ spot.lighting.stars
     <span>HIGH <b>${weather.highCloud}%</b></span>
 </div>
 
-<hr>
-
-<h3>Photography Conditions</h3>
-
-<div class="photography-conditions">
-    <div class="photography-result">
-        ${getPhotographyScore()}
-    </div>
-
-    <div class="photography-advice">
-        ${getWeatherAdvice()}
-    </div>
-</div>
-
-
-<hr>
-
-<p><b>Current Time</b></p>
+<h3>Current Time</h3>
 <p id="currentTime"></p>
 
-<hr>
 
 <button
     type="button"
