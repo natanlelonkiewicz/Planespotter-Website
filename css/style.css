@@ -4540,8 +4540,8 @@ body {
 
 #sidebar h3,
 #sidebar .airport-frequencies-section summary {
-    color: #d9ad45 !important;
-    font-size: 1.05rem !important;
+    color: #ffffff !important;
+    font-size: 1.1rem !important;
     font-weight: 400 !important;
     border: 0 !important;
     padding: 0 !important;
@@ -4550,7 +4550,7 @@ body {
 }
 
 #sidebar .current-time-heading {
-    color: #d9ad45 !important;
+    color: #ffffff !important;
 }
 
 #sidebar p b {
