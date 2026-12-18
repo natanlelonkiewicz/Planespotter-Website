@@ -17,7 +17,7 @@ html, body{
 #sidebar {
     width: 350px;
     background: #17191b;
-    color: #d0d0ce;
+    color: #d6d6d6;
     border-left: 1px solid #343638;
     padding: 20px;
     box-sizing: border-box;
@@ -5098,4 +5098,10 @@ body {
 .airport-frequencies-section .frequency-table tr:last-child th,
 .airport-frequencies-section .frequency-table tr:last-child td {
     border-bottom: 0;
+}
+
+
+/* Sidebar information text — slightly softer than pure white */
+#sidebar p {
+    color: #d6d6d6;
 }
