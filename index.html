@@ -1305,6 +1305,59 @@ ${airport.airportCredits?.[currentAirportPhotoIndex] || ""}
 
 
 
+${airport.community ? `
+    <details class="airport-frequencies-section">
+
+        <summary>
+            Radio Frequencies ${canViewAirportFrequencies ? "" : " "}
+        </summary>
+
+        ${canViewAirportFrequencies
+            ? (
+                airport.frequencies && airport.frequencies.length
+                    ? `
+                        <table class="frequency-table">
+                            <tbody>
+                                ${airport.frequencies.map(function(item){
+
+                                    return `
+                                        <tr>
+                                            <th scope="row">${escapeHtml(item.service || "Unknown service")}</th>
+                                            <td>${escapeHtml(String(item.frequency || ""))} MHz</td>
+                                        </tr>
+                                        ${item.notes
+                                            ? `
+                                                <tr class="frequency-notes-row">
+                                                    <td colspan="2">${escapeHtml(item.notes)}</td>
+                                                </tr>
+                                            `
+                                            : ""
+                                        }
+                                    `;
+
+                                }).join("")}
+                            </tbody>
+                        </table>
+                    `
+                    : "<p>No radio frequencies listed.</p>"
+            )
+            : `
+                <p>
+                    Radio frequencies are available to Avspot Plus members.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="upgradeToAvspotPlus()"
+                >
+                    ⭐ Upgrade to Avspot Plus
+                </button>
+            `
+        }
+
+    </details>
+` : ""}
+
 <h3>Runway Information</h3>
 
 <div class="runway-information">
@@ -1373,58 +1426,7 @@ ${airport.commonAircraft || ""}
 </p>
 
 
-${airport.community ? `
-    <details class="airport-frequencies-section">
 
-        <summary>
-            Radio Frequencies ${canViewAirportFrequencies ? "" : " "}
-        </summary>
-
-        ${canViewAirportFrequencies
-            ? (
-                airport.frequencies && airport.frequencies.length
-                    ? `
-                        <table class="frequency-table">
-                            <tbody>
-                                ${airport.frequencies.map(function(item){
-
-                                    return `
-                                        <tr>
-                                            <th scope="row">${escapeHtml(item.service || "Unknown service")}</th>
-                                            <td>${escapeHtml(String(item.frequency || ""))} MHz</td>
-                                        </tr>
-                                        ${item.notes
-                                            ? `
-                                                <tr class="frequency-notes-row">
-                                                    <td colspan="2">${escapeHtml(item.notes)}</td>
-                                                </tr>
-                                            `
-                                            : ""
-                                        }
-                                    `;
-
-                                }).join("")}
-                            </tbody>
-                        </table>
-                    `
-                    : "<p>No radio frequencies listed.</p>"
-            )
-            : `
-                <p>
-                    Radio frequencies are available to Avspot Plus members.
-                </p>
-
-                <button
-                    type="button"
-                    onclick="upgradeToAvspotPlus()"
-                >
-                    ⭐ Upgrade to Avspot Plus
-                </button>
-            `
-        }
-
-    </details>
-` : ""}
 
 
 
