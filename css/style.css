@@ -5151,3 +5151,11 @@ body {
 #sidebar .spot-card p {
     font-size: 13px !important;
 }
+
+
+/* Subtle separators to make airport sidebar sections easier to distinguish. */
+#sidebar h3:not(.spot-card h3):not(.best-spot h3) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    padding-bottom: 7px !important;
+    margin-bottom: 12px !important;
+}
