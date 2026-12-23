@@ -5143,11 +5143,11 @@ body {
     font-size: 15px !important;
 }
 
-/* Keep Best Spotting Locations cards compact and distinct from section copy. */
+/* Keep Best Spotting Locations cards only slightly smaller. */
 #sidebar .spot-card h3 {
-    font-size: 14px !important;
+    font-size: 15px !important;
 }
 
 #sidebar .spot-card p {
-    font-size: 11px !important;
+    font-size: 13px !important;
 }
