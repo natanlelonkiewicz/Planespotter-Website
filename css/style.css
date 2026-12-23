@@ -5177,3 +5177,20 @@ body {
 #sidebar .spot-card p {
     color: #ffffff !important;
 }
+
+/* Align radio frequencies with the other sidebar headings and tighten spacing. */
+#sidebar .airport-frequencies-section {
+    margin: 8px 0 10px !important;
+    padding: 0 !important;
+}
+
+#sidebar .airport-frequencies-section summary {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.25 !important;
+}
+
+#sidebar .airport-frequencies-section .frequency-table {
+    margin-top: 5px !important;
+}
+
