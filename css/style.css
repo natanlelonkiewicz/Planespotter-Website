@@ -5134,3 +5134,20 @@ body {
 #sidebar .best-spot p {
     color: #d6d6d6;
 }
+
+
+/* Sidebar typography adjustment — December 2026 */
+/* Slightly enlarge general information text without changing the Best Spot panel. */
+#sidebar p:not(.spot-card p):not(.best-spot p),
+#sidebar .airport-details {
+    font-size: 15px !important;
+}
+
+/* Keep Best Spotting Locations cards compact and distinct from section copy. */
+#sidebar .spot-card h3 {
+    font-size: 14px !important;
+}
+
+#sidebar .spot-card p {
+    font-size: 11px !important;
+}
