@@ -5194,3 +5194,10 @@ body {
     margin-top: 5px !important;
 }
 
+/* Subtle divider beneath the radio frequencies heading. */
+#sidebar .airport-frequencies-section summary {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    padding-bottom: 7px !important;
+    margin-bottom: 8px !important;
+}
+
