@@ -5159,3 +5159,21 @@ body {
     padding-bottom: 7px !important;
     margin-bottom: 12px !important;
 }
+
+
+/* Sidebar alignment and readability refinement. */
+#sidebar h3:not(.spot-card h3):not(.best-spot h3) {
+    margin-left: 0 !important;
+}
+
+/* General information text beneath section headings: one step larger. */
+#sidebar p:not(.spot-card p):not(.best-spot p),
+#sidebar .airport-details {
+    font-size: 16px !important;
+}
+
+/* Keep spotting-location name sizing unchanged, but use clear white text. */
+#sidebar .spot-card h3,
+#sidebar .spot-card p {
+    color: #ffffff !important;
+}
