@@ -1518,11 +1518,12 @@ spot.lighting.stars
 
 <h3>Weather</h3>
 
-<p class="flight-weather-description">
-    ${escapeHtml(weather.description || "Weather information unavailable.")}
-</p>
-
 <div class="flight-conditions-panel">
+
+    <div class="flight-condition">
+        <span class="flight-condition-label">Weather</span>
+        <strong>${escapeHtml(weather.description || "Weather information unavailable.")}</strong>
+    </div>
 
     <div class="flight-condition">
         <span class="flight-condition-label">Temperature</span>
@@ -1543,11 +1544,7 @@ spot.lighting.stars
 </div>
 
 
-<div class="cloud-breakdown">
-    <span>LOW <b>${weather.lowCloud}%</b></span>
-    <span>MID <b>${weather.midCloud}%</b></span>
-    <span>HIGH <b>${weather.highCloud}%</b></span>
-</div>
+
 
 <h3>Current Time</h3>
 <p id="currentTime"></p>
@@ -3714,11 +3711,12 @@ else{
 
         <hr>
 
-<p class="flight-weather-description">
-    ${escapeHtml(weather.description || "Weather information unavailable.")}
-</p>
-
 <div class="flight-conditions-panel">
+
+    <div class="flight-condition">
+        <span class="flight-condition-label">Weather</span>
+        <strong>${escapeHtml(weather.description || "Weather information unavailable.")}</strong>
+    </div>
 
     <div class="flight-condition">
         <span class="flight-condition-label">Temperature</span>
@@ -3738,11 +3736,7 @@ else{
 
 </div>
 
-<div class="cloud-breakdown">
-    <span>LOW <b>${weather.lowCloud}%</b></span>
-    <span>MID <b>${weather.midCloud}%</b></span>
-    <span>HIGH <b>${weather.highCloud}%</b></span>
-</div>
+
 
 
         <hr>
