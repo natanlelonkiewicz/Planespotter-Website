@@ -5201,3 +5201,14 @@ body {
     margin-bottom: 8px !important;
 }
 
+
+
+/* Mobile sidebar: keep section headings flush with the desktop heading alignment. */
+@media (max-width: 768px) {
+    #sidebar h3:not(.spot-card h3):not(.best-spot h3),
+    #sidebar .airport-frequencies-section summary {
+        padding-left: 0 !important;
+        margin-left: 0 !important;
+        text-indent: 0 !important;
+    }
+}
