@@ -5212,3 +5212,9 @@ body {
         text-indent: 0 !important;
     }
 }
+
+
+/* Tools toolbar: use neutral white text for the controls. */
+#toolbar button {
+    color: #ffffff !important;
+}
