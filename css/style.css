@@ -5214,7 +5214,7 @@ body {
 }
 
 
-/* Tools toolbar: use neutral white text for the controls. */
+/* Tools toolbar: use a slightly muted off-white for the controls. */
 #toolbar button {
-    color: #ffffff !important;
+    color: #e2e2e2 !important;
 }
