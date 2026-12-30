@@ -1582,6 +1582,8 @@ if (favouriteButton) {
         saveFavouriteAirport
     );
 
+    updateFavouriteAirportButton();
+
 }
 
 }
@@ -9656,8 +9658,7 @@ if(
 
         if (favouriteButton) {
 
-            favouriteButton.textContent =
-                "⭐ Favourite airport";
+            updateFavouriteAirportButton();
 
         }
 
@@ -9748,150 +9749,83 @@ const {
             }
         );
 
+function updateFavouriteAirportButton() {
+
+    const favouriteButton =
+        document.getElementById("favouriteAirportButton");
+
+    if (!favouriteButton || !airport) return;
+
+    const isFavourite = favouriteAirport === airport.icao;
+
+    favouriteButton.textContent = isFavourite
+        ? "⭐ Remove favourite airport"
+        : "Set as favourite airport";
+
+}
+
 async function saveFavouriteAirport() {
 
     if (!airport) {
-
         alert("Please select an airport first.");
         return;
-
     }
-
 
     const {
         data: { session }
     } = await supabaseClient.auth.getSession();
 
-
     if (!session) {
-
-        alert("Please log in to set a favourite airport.");
+        alert("Please log in to manage your favourite airport.");
         return;
-
     }
-
 
     const favouriteButton =
-        document.getElementById(
-            "favouriteAirportButton"
-        );
+        document.getElementById("favouriteAirportButton");
 
+    const isRemoving = favouriteAirport === airport.icao;
+    const newFavourite = isRemoving ? null : airport.icao;
 
     if (favouriteButton) {
-
         favouriteButton.disabled = true;
-
-        favouriteButton.textContent =
-            "Saving...";
-
+        favouriteButton.textContent = "Saving...";
     }
-
-
-    console.log(
-        "Saving favourite:",
-        airport.icao
-    );
-
-    console.log(
-        "User ID:",
-        session.user.id
-    );
-
 
     const { data, error } = await supabaseClient
-
         .from("profiles")
-
         .update({
-
-            favourite_airport: airport.icao
-
+            favourite_airport: newFavourite
         })
-
-        .eq(
-            "id",
-            session.user.id
-        )
-
+        .eq("id", session.user.id)
         .select();
 
-        console.log("CURRENT USER ID:", session.user.id);
+    if (error || !data || data.length === 0) {
 
-
-    console.log(
-        "Favourite update result:",
-        data
-    );
-
-    console.log(
-        "Favourite update error:",
-        error
-    );
-
-
-    if (error) {
-
-        console.error(
-            "Favourite airport error:",
-            error
-        );
-
-        alert(error.message);
-
-        if (favouriteButton) {
-
-            favouriteButton.disabled = false;
-
-            favouriteButton.textContent =
-                "Set as favourite airport";
-
-        }
-
-        return;
-
-    }
-
-
-    if (!data || data.length === 0) {
-
-        console.error(
-            "No profile row was updated."
-        );
+        console.error("Favourite airport update error:", error);
 
         alert(
-            "Your profile could not be updated."
+            error ? error.message : "Your profile could not be updated."
         );
 
         if (favouriteButton) {
-
             favouriteButton.disabled = false;
-
-            favouriteButton.textContent =
-                "Set as favourite airport";
-
+            updateFavouriteAirportButton();
         }
 
         return;
-
     }
 
-
-    favouriteAirport = airport.icao;
-
+    favouriteAirport = newFavourite;
 
     if (favouriteButton) {
-
         favouriteButton.disabled = false;
-
-        favouriteButton.textContent =
-            "⭐ Favourite airport";
-
+        updateFavouriteAirportButton();
     }
 
-
     alert(
-        airport.name +
-        " is now your favourite airport!"
+        isRemoving
+            ? airport.name + " has been removed from your favourites."
+            : airport.name + " is now your favourite airport!"
     );
 
 }
