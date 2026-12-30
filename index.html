@@ -250,8 +250,8 @@
         ☀ Sun
         </button>
 
-        <button onclick="locateUser()">
-📍 Location
+        <button id="locationButton" onclick="toggleLocationTracking()" aria-pressed="false">
+📍 Location OFF
 </button>
 
         <button id="flightButton" onclick="toggleFlights()">
@@ -1025,6 +1025,13 @@ var currentAirshow = null;
 var marker;
 
 var userMarker = null;
+
+var userLocationWatchId = null;
+
+var locationFirstFixPending = true;
+
+var locationTrackingStorageKey =
+    "avspotLocationTrackingEnabled";
 
 var favouriteAirport = null;
 
@@ -8735,62 +8742,200 @@ document.addEventListener("mouseup", function(){
 
 });
 
-function locateUser(){
+function updateLocationButton(isOn){
+
+    const button =
+        document.getElementById("locationButton");
+
+    if(!button){
+        return;
+    }
+
+    button.textContent =
+        isOn
+            ? "📍 Location ON"
+            : "📍 Location OFF";
+
+    button.setAttribute(
+        "aria-pressed",
+        isOn ? "true" : "false"
+    );
+
+}
+
+function stopLocationTracking(){
+
+    if(userLocationWatchId !== null){
+
+        navigator.geolocation.clearWatch(
+            userLocationWatchId
+        );
+
+        userLocationWatchId = null;
+
+    }
+
+    if(userMarker){
+
+        map.removeLayer(userMarker);
+
+        userMarker = null;
+
+    }
+
+    localStorage.setItem(
+        locationTrackingStorageKey,
+        "false"
+    );
+
+    updateLocationButton(false);
+
+}
+
+function startLocationTracking(showErrors){
 
     if(!navigator.geolocation){
 
-        alert("Location is not supported by this browser.");
+        updateLocationButton(false);
+
+        if(showErrors){
+
+            alert(
+                "Location is not supported by this browser."
+            );
+
+        }
 
         return;
 
     }
 
+    if(userLocationWatchId !== null){
+        return;
+    }
 
-    navigator.geolocation.getCurrentPosition(
+    locationFirstFixPending = true;
 
-    function(position){
+    localStorage.setItem(
+        locationTrackingStorageKey,
+        "true"
+    );
 
-        var lat = position.coords.latitude;
-        var lng = position.coords.longitude;
+    updateLocationButton(true);
 
-        var accuracy = position.coords.accuracy;
+    userLocationWatchId =
+        navigator.geolocation.watchPosition(
 
-        if(userMarker){
+            function(position){
 
-            map.removeLayer(userMarker);
+                var lat =
+                    position.coords.latitude;
 
-        }
+                var lng =
+                    position.coords.longitude;
 
+                if(userMarker){
 
-        userMarker = L.marker(
-            [lat,lng],
+                    userMarker.setLatLng([
+                        lat,
+                        lng
+                    ]);
+
+                }
+                else{
+
+                    userMarker = L.marker(
+                        [lat, lng],
+                        {
+                            icon: userLocationIcon
+                        }
+                    );
+
+                    userMarker.addTo(map);
+
+                }
+
+                if(locationFirstFixPending){
+
+                    map.flyTo(
+                        [lat, lng],
+                        15
+                    );
+
+                    locationFirstFixPending = false;
+
+                }
+
+            },
+
+            function(error){
+
+                console.error(
+                    "Avspot location tracking error:",
+                    error
+                );
+
+                if(error.code === 1){
+
+                    stopLocationTracking();
+
+                    if(showErrors){
+
+                        alert(
+                            "Location permission was denied. Allow location access in your browser settings to use this feature."
+                        );
+
+                    }
+
+                }
+                else if(showErrors){
+
+                    alert(
+                        "Unable to get your location. Avspot will keep trying while Location is ON."
+                    );
+
+                }
+
+            },
+
             {
-                icon:userLocationIcon
+                enableHighAccuracy: true,
+                maximumAge: 10000,
+                timeout: 15000
             }
+
         );
 
+}
 
-        userMarker.addTo(map);
+function toggleLocationTracking(){
 
+    if(userLocationWatchId !== null){
 
-        map.flyTo(
-            [lat,lng],
-            15
-        );
+        stopLocationTracking();
 
-
-    },
-
-
-    function(error){
-
-        alert(
-            "Unable to get your location."
-        );
+        return;
 
     }
 
-    );
+    startLocationTracking(true);
+
+}
+
+function restoreLocationTrackingPreference(){
+
+    const shouldTrack =
+        localStorage.getItem(
+            locationTrackingStorageKey
+        ) === "true";
+
+    updateLocationButton(shouldTrack);
+
+    if(shouldTrack){
+
+        startLocationTracking(false);
+
+    }
 
 }
 
@@ -11060,6 +11205,8 @@ else{
     }
 
 }
+
+restoreLocationTrackingPreference();
 
 registerAvspotServiceWorker();
 
