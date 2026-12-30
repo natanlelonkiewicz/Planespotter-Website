@@ -1253,6 +1253,8 @@ function getBestSpots(){
 
 function renderSidebar(){
 
+    if (currentSidebarView !== "airport") return;
+
     rankedSpots = getBestSpots();
 
     if(weather.windDirection != "--"){
@@ -3906,6 +3908,8 @@ else{
 
 function openAirportEdit(){
 
+    currentSidebarView = "airport-edit";
+
     if(!airport){
 
         console.error(
@@ -4009,6 +4013,8 @@ function addAirportEditFrequency(service = "", frequency = "", notes = ""){
 }
 
 function cancelAirportEdit(){
+
+    currentSidebarView = "airport";
 
     if(!airport){
 
@@ -4138,6 +4144,7 @@ const proposedFrequencies = Array.from(
             "Your edit has been submitted for review. Thank you!"
         );
 
+        currentSidebarView = "airport";
         renderSidebar();
 
     }
@@ -4167,6 +4174,8 @@ const proposedFrequencies = Array.from(
 }
 
 function showLowFlyingSpot(lat, lng, spotIndex){
+
+    currentSidebarView = "spot";
 
     const area =
         lowFlyingAreas.find(function(area){
@@ -6061,6 +6070,8 @@ function showAirshowSpot(spot, airshow){
 
 
 async function loadAirport(icao, spotId = null){
+
+    currentSidebarView = "airport";
 
     let protectedFrequencies = [];
 canViewAirportFrequencies = false;
@@ -8039,6 +8050,8 @@ setInterval(updateCurrentTime, 1000);
 
 function refreshWeather(){
 
+    if (currentSidebarView !== "airport") return;
+
     document.getElementById("sidebar").innerHTML =
     "<h2>SpotLight Aviation</h2><p>Loading weather...</p>";
 
@@ -8581,6 +8594,7 @@ function openWeatherTool(){
 let currentPhotos = [];
 let currentPhotoIndex = 0;
 let currentSpot = null;
+let currentSidebarView = "airport";
 let currentAirportPhotoIndex = 0;
 
 function nextPhoto(){
